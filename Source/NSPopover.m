@@ -101,7 +101,7 @@
 
 - (BOOL) canBecomeKeyWindow
 {
-  return NO;
+  return YES;
 }
 
 - (BOOL) canBecomeMainWindow
@@ -283,25 +283,27 @@
       [_realPanel setContentView: view];
     }
 
-  screenRect = [[positioningView window] convertRectToScreen:positioningRect];
+  screenRect = [[positioningView window]
+    convertRectToScreen: [positioningView convertRect: positioningRect
+                                              toView: nil]];
   windowFrame = [_realPanel frame];
   windowFrame.origin = screenRect.origin;
 
-  if(NSMinXEdge == preferredEdge)
+  if (NSMinXEdge == preferredEdge)
     {
-      windowFrame.origin.y -= viewFrame.size.height;
+      windowFrame.origin.x -= NSWidth(windowFrame);
     }
-  else if(NSMaxXEdge == preferredEdge)
+  else if (NSMaxXEdge == preferredEdge)
     {
-      windowFrame.origin.y += viewFrame.size.height;
+      windowFrame.origin.x = NSMaxX(screenRect);
     }
-  else if(NSMinYEdge == preferredEdge)
+  else if (NSMinYEdge == preferredEdge)
     {
-      windowFrame.origin.x -= viewFrame.size.width;
+      windowFrame.origin.y = NSMinY(screenRect) - NSHeight(windowFrame);
     }
-  else if(NSMaxYEdge == preferredEdge)
+  else if (NSMaxYEdge == preferredEdge)
     {
-      windowFrame.origin.x += viewFrame.size.width;
+      windowFrame.origin.y = NSMaxY(screenRect);
     }
 
   [_realPanel setFrame: windowFrame display: YES];

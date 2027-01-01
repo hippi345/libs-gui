@@ -1,3 +1,12 @@
+2026-01-01  Joel Town Road <13539685+hippi345@users.noreply.github.com>
+
+	* Source/NSPopover.m (-[GSPopoverPanel canBecomeKeyWindow]): Allow the
+	popover panel to become key.
+	* Source/NSPopover.m (-showRelativeToRect:ofView:preferredEdge:):
+	Convert the positioning rect to window coordinates before mapping to
+	the screen, and offset the panel along the correct axis for each edge.
+	* Tests/gui/NSPopover/keyAndPositioning.m: New test.
+
 2026-12-16  Joel Town Road <13539685+hippi345@users.noreply.github.com>
 
 	* Source/NSOutlineView.m (-frameOfOutlineCellAtRow:): Measure the
