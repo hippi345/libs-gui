@@ -240,6 +240,7 @@ GSWViewIsFlipped(NSGraphicsContext *ctxt)
 APPKIT_EXPORT NSArray* GSOrderedWindows(void);
 APPKIT_EXPORT NSArray* GSAllWindows(void);
 APPKIT_EXPORT NSWindow* GSWindowWithNumber(NSInteger num);
+APPKIT_EXPORT BOOL *GSWindowRegistrationBeforeSetLevel;
 #endif
 
 #if OS_API_VERSION(GS_API_MACOSX, GS_API_LATEST)

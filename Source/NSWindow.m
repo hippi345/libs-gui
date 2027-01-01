@@ -748,6 +748,10 @@ static Class      viewClass;
 static NSMutableSet *autosaveNames;
 static NSMapTable *windowmaps = NULL;
 static NSMapTable *windowUndoManagers = NULL;
+
+/* When non-NULL, set to YES before setwindowlevel: if GSWindowWithNumber
+   already returns this window (used by regression tests). */
+BOOL *GSWindowRegistrationBeforeSetLevel = NULL;
 static NSNotificationCenter *nc = nil;
 
 /*
@@ -1055,15 +1059,20 @@ many times.
     {
       [NSException raise: @"No Window" format: @"Failed to obtain window from the back end"];
     }
+
+  // Set up context.  This registers the window number, which the backend
+  // may use to look the window up when the level is set.
+  [self _startBackendWindow];
+
+  if (GSWindowRegistrationBeforeSetLevel != NULL)
+    *GSWindowRegistrationBeforeSetLevel = (GSWindowWithNumber(_windowNum) == self);
+
   [srv setwindowlevel: [self level] : _windowNum];
   if (_parent != nil)
     {
       [srv setParentWindow: [_parent windowNumber]
             forChildWindow: _windowNum];
     }
-
-  // Set up context
-  [self _startBackendWindow];
 
   /* Ok, now add the drag types back */
   if (dragTypes)

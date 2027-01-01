@@ -1,3 +1,11 @@
+2026-01-01  Joel Town Road <13539685+hippi345@users.noreply.github.com>
+
+	* Source/NSWindow.m (-_initBackendWindow): Register the window in
+	windowmaps before setwindowlevel: so the backend can look it up.
+	* Headers/AppKit/NSGraphics.h (GSWindowRegistrationBeforeSetLevel):
+	Test hook for regression coverage.
+	* Tests/gui/NSWindow/backendWindowRegistration.m: New test.
+
 2026-12-16  Joel Town Road <13539685+hippi345@users.noreply.github.com>
 
 	* Source/NSOutlineView.m (-frameOfOutlineCellAtRow:): Measure the
