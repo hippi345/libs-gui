@@ -1,3 +1,10 @@
+2026-01-01  Joel Town Road <13539685+hippi345@users.noreply.github.com>
+
+	* Source/NSToolbarItem.m (-[GSToolbarButton layout],
+	-[GSToolbarBackView layout]): Do not reserve space for an empty item
+	label in icon-and-label mode.
+	* Tests/gui/NSToolbar/emptyLabelLayout.m: New test.
+
 2026-12-16  Joel Town Road <13539685+hippi345@users.noreply.github.com>
 
 	* Source/NSOutlineView.m (-frameOfOutlineCellAtRow:): Measure the

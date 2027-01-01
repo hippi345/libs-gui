@@ -212,11 +212,16 @@ NSString *GSMovableToolbarItemPboardType = @"GSMovableToolbarItemPboardType";
     NSString *label = [_toolbarItem label];
 
     attr = [NSDictionary dictionaryWithObject: font forKey: NSFontAttributeName];
-    if (label == nil || [label isEqualToString: @""])
-      label = @"Dummy";
-    attrStr = [[NSAttributedString alloc] initWithString: label attributes: attr];
-    labelSize = [attrStr size];
-    DESTROY(attrStr);
+    if (label != nil && ![label isEqualToString: @""])
+      {
+        attrStr = [[NSAttributedString alloc] initWithString: label attributes: attr];
+        labelSize = [attrStr size];
+        DESTROY(attrStr);
+      }
+    else
+      {
+        labelSize = NSZeroSize;
+      }
   }
       
   textWidth = labelSize.width + 2 * InsetItemTextX;
@@ -232,6 +237,8 @@ NSString *GSMovableToolbarItemPboardType = @"GSMovableToolbarItemPboardType";
         break;
       case NSToolbarDisplayModeIconAndLabel:
         [self setImagePosition: NSImageAbove];
+        if (NSEqualSizes(labelSize, NSZeroSize))
+          layoutedHeight -= InsetItemTextY;
         break;
       case NSToolbarDisplayModeIconOnly:
         [self setImagePosition: NSImageOnly];
@@ -676,11 +683,16 @@ NSString *GSMovableToolbarItemPboardType = @"GSMovableToolbarItemPboardType";
     NSString *label = [_toolbarItem label];
 
     attr = [NSDictionary dictionaryWithObject: font forKey: NSFontAttributeName];
-    if (label == nil || [label isEqualToString: @""])
-      label = @"Dummy";
-    attrStr = [[NSAttributedString alloc] initWithString: label attributes: attr];
-    labelSize = [attrStr size];
-    DESTROY(attrStr);
+    if (label != nil && ![label isEqualToString: @""])
+      {
+        attrStr = [[NSAttributedString alloc] initWithString: label attributes: attr];
+        labelSize = [attrStr size];
+        DESTROY(attrStr);
+      }
+    else
+      {
+        labelSize = NSZeroSize;
+      }
   }
    
   textWidth = labelSize.width + 2 * InsetItemTextX;
@@ -690,7 +702,7 @@ NSString *GSMovableToolbarItemPboardType = @"GSMovableToolbarItemPboardType";
   _enabled = YES;
   /* This boolean variable is used to known when it's needed to draw the label
      in the -drawRect: method. */
-  _showLabel = YES; 
+  _showLabel = (labelSize.width > 0 || labelSize.height > 0);
    
   // Adjust the layout in accordance with NSToolbarDisplayMode
   switch ([[_toolbarItem toolbar] displayMode])
@@ -698,7 +710,9 @@ NSString *GSMovableToolbarItemPboardType = @"GSMovableToolbarItemPboardType";
       case NSToolbarDisplayModeDefault:
         break; // Nothing to do
       case NSToolbarDisplayModeIconAndLabel:
-        break; // Nothing to do
+        if (!_showLabel)
+          layoutedHeight -= InsetItemTextY;
+        break; // Nothing else to do
       case NSToolbarDisplayModeIconOnly:
         _showLabel = NO;
         layoutedHeight -= labelSize.height + InsetItemTextY;
